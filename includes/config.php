@@ -15,7 +15,8 @@ define(
     )
 );
 
-define('DB_HOST', getenv('STEPSTYLE_DB_HOST') ?: 'localhost');
+define('DB_HOST', getenv('STEPSTYLE_DB_HOST') ?: '127.0.0.1');
+define('DB_PORT', (int) (getenv('STEPSTYLE_DB_PORT') ?: 3307));
 define('DB_NAME', getenv('STEPSTYLE_DB_NAME') ?: 'stepstyle');
 define('DB_USER', getenv('STEPSTYLE_DB_USER') ?: 'root');
 $dbPassword = getenv('STEPSTYLE_DB_PASS');

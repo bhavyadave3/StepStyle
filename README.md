@@ -86,7 +86,8 @@ these variables before starting Apache if your MySQL credentials or project
 URL differ:
 
 * `STEPSTYLE_SITE_URL` (default: `http://localhost/StepStyle`)
-* `STEPSTYLE_DB_HOST` (default: `localhost`)
+* `STEPSTYLE_DB_HOST` (default: `127.0.0.1`)
+* `STEPSTYLE_DB_PORT` (default: `3307` for the local XAMPP database)
 * `STEPSTYLE_DB_NAME` (default: `stepstyle`)
 * `STEPSTYLE_DB_USER` (default: `root`)
 * `STEPSTYLE_DB_PASS` (default: empty)
