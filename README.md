@@ -77,3 +77,19 @@ Development Tools: XAMPP, phpMyAdmin, Visual Studio Code, Git, GitHub
 ## Security
 
 StepStyle includes prepared SQL statements, password hashing, session-based authentication, CSRF protection, role-based authorization, input validation, output escaping, secure file handling, and database transactions.
+
+## Local Configuration
+
+The application reads its database settings and base URL from environment
+variables. Defaults are provided for a standard local XAMPP setup; configure
+these variables before starting Apache if your MySQL credentials or project
+URL differ:
+
+* `STEPSTYLE_SITE_URL` (default: `http://localhost/StepStyle`)
+* `STEPSTYLE_DB_HOST` (default: `localhost`)
+* `STEPSTYLE_DB_NAME` (default: `stepstyle`)
+* `STEPSTYLE_DB_USER` (default: `root`)
+* `STEPSTYLE_DB_PASS` (default: empty)
+
+If the database connection fails, the detailed error is written to the PHP
+error log while the browser receives a generic server error.

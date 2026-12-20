@@ -7,20 +7,22 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 define('SITE_NAME', 'StepStyle');
-define('SITE_URL', 'http://localhost/StepStyle');
+define(
+    'SITE_URL',
+    rtrim(
+        getenv('STEPSTYLE_SITE_URL') ?: 'http://localhost/StepStyle',
+        '/'
+    )
+);
 
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'stepstyle');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+define('DB_HOST', getenv('STEPSTYLE_DB_HOST') ?: 'localhost');
+define('DB_NAME', getenv('STEPSTYLE_DB_NAME') ?: 'stepstyle');
+define('DB_USER', getenv('STEPSTYLE_DB_USER') ?: 'root');
+$dbPassword = getenv('STEPSTYLE_DB_PASS');
+define('DB_PASS', $dbPassword === false ? '' : $dbPassword);
 
 date_default_timezone_set('Asia/Kolkata');
 
 error_reporting(E_ALL);
-ini_set('display_errors', '1');
-if (!defined('ADMIN_REGISTRATION_CODE')) {
-    define(
-        'ADMIN_REGISTRATION_CODE',
-        'STEPSTYLE-ADMIN-2026'
-    );
-}
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');

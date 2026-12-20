@@ -111,6 +111,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $userId
                 ]);
 
+                session_regenerate_id(true);
+
                 $user['password'] = $hashedPassword;
 
                 $successMessage =

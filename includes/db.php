@@ -21,10 +21,14 @@ class Database
                 ]
             );
 
-        } catch (PDOException $e) {
+        } catch (PDOException $exception) {
+            error_log(
+                'StepStyle database connection failed: ' .
+                $exception->getMessage()
+            );
 
-            die("Database Connection Failed: " . $e->getMessage());
-
+            http_response_code(500);
+            exit('Service temporarily unavailable. Please try again later.');
         }
     }
 
