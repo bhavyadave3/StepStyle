@@ -91,6 +91,11 @@ URL differ:
 * `STEPSTYLE_DB_NAME` (default: `stepstyle`)
 * `STEPSTYLE_DB_USER` (default: `root`)
 * `STEPSTYLE_DB_PASS` (default: empty)
+* `STEPSTYLE_ADMIN_REGISTRATION_CODE` (required only to register an admin)
 
 If the database connection fails, the detailed error is written to the PHP
 error log while the browser receives a generic server error.
+
+The admin registration page is disabled unless
+`STEPSTYLE_ADMIN_REGISTRATION_CODE` is set to a private value in the server
+environment. Do not commit this value to the repository.

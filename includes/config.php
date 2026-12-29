@@ -21,6 +21,14 @@ define('DB_NAME', getenv('STEPSTYLE_DB_NAME') ?: 'stepstyle');
 define('DB_USER', getenv('STEPSTYLE_DB_USER') ?: 'root');
 $dbPassword = getenv('STEPSTYLE_DB_PASS');
 define('DB_PASS', $dbPassword === false ? '' : $dbPassword);
+$adminRegistrationCode = getenv('STEPSTYLE_ADMIN_REGISTRATION_CODE');
+
+if (
+    $adminRegistrationCode !== false &&
+    $adminRegistrationCode !== ''
+) {
+    define('ADMIN_REGISTRATION_CODE', $adminRegistrationCode);
+}
 
 date_default_timezone_set('Asia/Kolkata');
 
