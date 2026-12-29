@@ -99,3 +99,13 @@ error log while the browser receives a generic server error.
 The admin registration page is disabled unless
 `STEPSTYLE_ADMIN_REGISTRATION_CODE` is set to a private value in the server
 environment. Do not commit this value to the repository.
+
+## Local HTTPS (XAMPP)
+
+For local HTTPS, set `STEPSTYLE_SITE_URL` to
+`https://localhost/StepStyle` and configure the Apache SSL virtual host with
+`ServerName localhost:443` and a valid localhost certificate. A local
+development CA must be trusted by the developer's operating system. Keep the
+CA private key and server private key on the local machine; never commit them.
+For production, use a certificate issued for the deployed hostname by a
+trusted certificate authority instead of a local development certificate.
