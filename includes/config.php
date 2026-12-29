@@ -7,12 +7,15 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 define('SITE_NAME', 'StepStyle');
+$siteUrl = getenv('STEPSTYLE_SITE_URL');
+
+if ($siteUrl === false || $siteUrl === '') {
+    $siteUrl = getenv('RENDER_EXTERNAL_URL') ?: 'http://localhost/StepStyle';
+}
+
 define(
     'SITE_URL',
-    rtrim(
-        getenv('STEPSTYLE_SITE_URL') ?: 'http://localhost/StepStyle',
-        '/'
-    )
+    rtrim($siteUrl, '/')
 );
 
 define('DB_HOST', getenv('STEPSTYLE_DB_HOST') ?: '127.0.0.1');

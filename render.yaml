@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: stepstyle
+    runtime: docker
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    disk:
+      name: stepstyle-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: STEPSTYLE_DB_HOST
+        sync: false
+      - key: STEPSTYLE_DB_PORT
+        value: "3306"
+      - key: STEPSTYLE_DB_NAME
+        sync: false
+      - key: STEPSTYLE_DB_USER
+        sync: false
+      - key: STEPSTYLE_DB_PASS
+        sync: false
+      - key: STEPSTYLE_ADMIN_REGISTRATION_CODE
+        generateValue: true

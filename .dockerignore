@@ -1,0 +1,15 @@
+.git
+.git/**
+.env
+.env.*
+!.env.example
+.vscode
+.idea
+database
+vendor
+node_modules
+assets/uploads/*
+!assets/uploads/.gitkeep
+!assets/uploads/1781417893_NikeJordan.webp
+*.log
+*.tmp
